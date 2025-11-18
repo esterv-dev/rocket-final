@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Velocidade - AstroCalc</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">AstroCalc</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Voltar</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card2">
+        <h2>Cálculo de Velocidade</h2>
+
+        <div class="input-group">
+          <label for="vi">Velocidade inicial (m/s):</label>
+          <input
+            type="number"
+            id="vi"
+            placeholder="Digite a velocidade inicial"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="aceleracao">Aceleração (m/s²):</label>
+          <input
+            type="number"
+            id="aceleracao"
+            placeholder="Digite a aceleração"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="tempo">Tempo (s):</label>
+          <input type="number" id="tempo" placeholder="Digite o tempo" />
+        </div>
+
+        <button onclick="calcularVelocidade()" class="calcular">
+          Calcular
+        </button>
+
+        <div id="resultado" class="resultado"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Desenvolvido por Ester, Michaella, Pedro, Jaque e Ana</p>
+    </footer>
+
+    <script>
+      function calcularVelocidade() {
+        let vi = Number(document.getElementById("vi").value);
+        let a = Number(document.getElementById("aceleracao").value);
+        let t = Number(document.getElementById("tempo").value);
+        let resultado = document.getElementById("resultado");
+
+        if (isNaN(vi) || isNaN(a) || isNaN(t) || a <= 0) {
+          resultado.innerHTML =
+            "⚠️ Valores inválidos. A aceleração deve ser maior que zero.";
+          resultado.style.color = "red";
+          return;
+        }
+
+        let vf = vi + a * t;
+        resultado.innerHTML = "🚗 Velocidade final: " + vf.toFixed(2) + " m/s";
+        resultado.style.color = "#00eaff";
+      }
+    </script>
+  </body>
+</html>

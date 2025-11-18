@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tempo - AstroCalc</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1 class="logo">AstroCalc</h1>
+      <nav>
+        <ul class="menu">
+          <li><a href="index.html">Voltar</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="card2">
+        <h2>Cálculo de Tempo</h2>
+
+        <div class="input-group">
+          <label for="vi">Velocidade inicial (m/s):</label>
+          <input
+            type="number"
+            id="vi"
+            placeholder="Digite a velocidade inicial"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="vf">Velocidade final (m/s):</label>
+          <input
+            type="number"
+            id="vf"
+            placeholder="Digite a velocidade final"
+          />
+        </div>
+
+        <div class="input-group">
+          <label for="aceleracao">Aceleração (m/s²):</label>
+          <input
+            type="number"
+            id="aceleracao"
+            placeholder="Digite a aceleração"
+          />
+        </div>
+
+        <button onclick="calcularTempo()" class="calcular">Calcular</button>
+
+        <div id="resultado" class="resultado"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Desenvolvido por Ester, Michaella, Pedro, Jaque e Ana</p>
+    </footer>
+
+    <script>
+      function calcularTempo() {
+        let vi = Number(document.getElementById("vi").value);
+        let vf = Number(document.getElementById("vf").value);
+        let a = Number(document.getElementById("aceleracao").value);
+        let resultado = document.getElementById("resultado");
+
+        if (isNaN(vi) || isNaN(vf) || isNaN(a) || a <= 0) {
+          resultado.innerHTML =
+            "⚠️ Valores inválidos. A aceleração deve ser maior que zero.";
+          resultado.style.color = "red";
+          return;
+        }
+
+        let t = (vf - vi) / a;
+        resultado.innerHTML = "⏱️ Tempo: " + t.toFixed(2) + " s";
+        resultado.style.color = "#00eaff";
+      }
+    </script>
+  </body>
+</html>
